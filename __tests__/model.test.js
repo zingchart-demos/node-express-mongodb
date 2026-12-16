@@ -1,19 +1,19 @@
 const Document = require('../models/document');
 
 describe('Document model', () => {
-	it('accepts a valid record', () => {
+	it('accepts a valid record', async () => {
 		const doc = new Document({date: 'Sun Jan 04 2015 10:52:30 GMT+0000 (UTC)', series0: 1, series1: 2, series2: 3, series3: 4});
-		expect(doc.validateSync()).toBeUndefined();
+		await expect(doc.validate()).resolves.toBeUndefined();
 		expect(doc.date).toBeInstanceOf(Date);
 	});
 
-	it('rejects non-numeric series values', () => {
+	it('rejects non-numeric series values', async () => {
 		const doc = new Document({series0: 'abc'});
-		expect(doc.validateSync().errors.series0).toBeDefined();
+		await expect(doc.validate()).rejects.toMatchObject({errors: {series0: expect.anything()}});
 	});
 
-	it('rejects invalid dates', () => {
+	it('rejects invalid dates', async () => {
 		const doc = new Document({date: 'not a date'});
-		expect(doc.validateSync().errors.date).toBeDefined();
+		await expect(doc.validate()).rejects.toMatchObject({errors: {date: expect.anything()}});
 	});
 });
