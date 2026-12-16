@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "description": "A demo chart rendered using data pulled from MongoDB documents. Uses MongoDB, Node, Express, Mongoose.",
   "main": "server.js",
-  "repository":"http://github.com/ZingChart/ZingChart-Demos",
+  "repository": "http://github.com/ZingChart/ZingChart-Demos",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "jest",
     "start": "node server.js"
   },
   "keywords": [
@@ -28,5 +28,9 @@
     "express": "^4.12.4",
     "mongoose": "^5.13.20",
     "zingchart": "^2.1.0"
+  },
+  "devDependencies": {
+    "jest": "^30.5.2",
+    "supertest": "^7.3.2"
   }
 }
